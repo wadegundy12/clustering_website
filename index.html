@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#211d29"><title>Signal Study — The clustering room</title>
+<style>
+:root{--paper:#f6f2ed;--ink:#24212a;--line:#ccc6bf;--plum:#292133;--pink:#ffb9d8;--hot:#9e245b;--mono:ui-monospace,Consolas,monospace}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,sans-serif}main,header,footer{max-width:1160px;margin:auto;padding:0 5%}header{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}a{color:inherit;text-underline-offset:4px}nav{display:flex;gap:22px;font-size:14px}nav a{text-decoration:none}nav a:hover{text-decoration:underline}.brand{font-weight:750;letter-spacing:-.05em;font-size:22px;display:flex;align-items:center;gap:10px}.wave{height:22px;display:inline-flex;align-items:center;gap:3px}.wave i{width:3px;height:45%;background:var(--hot)}.wave i:nth-child(2n){height:85%}.wave i:nth-child(3){height:100%}.intro{padding:48px 0 35px;display:grid;grid-template-columns:1.4fr 1fr;align-items:end;gap:40px}.kicker,.tag,th{font:600 12px/1.5 var(--mono);letter-spacing:.11em;text-transform:uppercase}.kicker{color:var(--hot);margin:0 0 10px}h1,h2,h3,p{margin:0}h1,h2,.count{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(56px,7.6vw,110px);line-height:.96;letter-spacing:-.075em}h1 em{color:var(--hot);font-weight:400}.intro>p{max-width:430px;color:#58515a}.deck{background:var(--plum);color:#fff3f7;border-radius:8px;box-shadow:0 12px 22px -18px #241522;padding:24px 28px}.deckhead,.playrow,.controlrow,.scorehead,.strip{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.deckhead{border-bottom:1px solid #635365;padding-bottom:17px}.deckhead h2{font-size:29px;letter-spacing:-.04em}.tabs{display:flex;padding:3px;border:1px solid #776676;border-radius:6px}button{font:inherit;cursor:pointer;transition:background .16s,color .16s,transform .16s}button:active{transform:translateY(1px)}.tabs button{border:none;border-radius:3px;background:transparent;color:#eadce6;padding:7px 14px;font-size:14px}.tabs button[aria-pressed=true]{color:#2d1d2a;background:var(--pink)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c84c87;outline-offset:3px}.deckmain{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(185px,1fr);gap:25px;align-items:center}.chart{width:100%;height:auto;display:block}.side{border-left:1px solid #69596b;padding:12px 0 12px 25px}.count{font-size:48px;line-height:1.15;color:var(--pink);letter-spacing:-.06em}.side p{font-size:15px;margin-top:13px;color:#e8dae6}.tag{color:#e0c9d8}.controlrow{border-top:1px solid #635365;padding-top:16px}.controlrow label{min-width:130px}.controlrow input{flex:1;min-width:90px;accent-color:var(--pink);cursor:pointer}.deck button.action{background:transparent;color:#fff3f7;border:1px solid #877687;border-radius:4px;font-size:14px;padding:7px 13px}section.lesson{padding:55px 0 0}h2{font-size:clamp(36px,4.5vw,58px);line-height:1.12;letter-spacing:-.055em}.lesson>p,.scorehead p{max-width:760px;margin:12px 0 20px}.strip{margin:18px 0;padding:14px 0;border-block:1px solid var(--line);font:14px/1.7 var(--mono);justify-content:flex-start;gap:12px 25px}.formula{font:500 16px/1.6 var(--mono);color:var(--hot);margin-top:8px}.panel{background:#ecdfeb;padding:22px;border-radius:6px}.buttons{display:flex;gap:8px;flex-wrap:wrap}.buttons button,.tiles button{background:var(--paper);color:var(--ink);border:1px solid #a498a2;border-radius:4px;padding:7px 12px;font-size:14px}.buttons button:hover,.tiles button:hover{background:#fff}.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:19px 0}.tiles button{padding:13px 4px;border-top:5px solid var(--tile);display:grid;gap:3px}.tiles b{font:700 20px var(--mono)}.tiles small{font-size:13px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:25px}.metrics article{border-top:2px solid var(--ink);padding-top:12px}.metrics strong{display:block;font:40px Georgia,serif;color:var(--hot)}.metrics p{font-size:15px}.metrics h3{font-size:17px}.small{font-size:14px}.readout{margin-top:12px;font-weight:550}footer{margin:55px auto 20px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:#625966}@media(max-width:720px){.intro,.deckmain{grid-template-columns:1fr;gap:15px}.intro{padding:32px 0 24px}.deck{padding:18px 14px}.side{border-left:0;border-top:1px solid #635365;padding:12px 0}.count{font-size:32px}.side p{margin:4px 0}.deckmain{gap:0}.metrics{grid-template-columns:1fr;gap:17px}.tiles{grid-template-columns:repeat(3,1fr)}nav{gap:12px}header{height:60px}.chart{min-height:190px}.tabs button{padding:6px 10px}.controlrow{gap:8px}section.lesson{padding-top:38px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}</style></head>
+<body><header><div class="brand"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Signal Study</div><nav><a href="#tree">Merge tree</a><a href="#scores">Scores</a></nav></header><main>
+<div class="intro"><div><p class="kicker">An interactive study in clustering</p><h1>Cut the <em>signal.</em></h1></div><p>Six tones sit at different pitches. How close must two tones be to belong together? Build a merge tree, move the cut, and see what counts as a good group.</p></div>
+<section id="tree" class="deck" aria-label="Interactive dendrogram"><div class="deckhead"><h2>The merge tree</h2><div class="tabs" id="tabs" role="group" aria-label="Linkage rule"></div></div><div class="deckmain"><svg id="chart" class="chart" viewBox="0 0 620 280" role="img" aria-label="Dendrogram with merge heights and a movable cut"></svg><div class="side"><div class="tag">At this cut</div><div class="count" id="count"></div><p id="groups"></p><p id="next"></p></div></div><div class="controlrow"><label for="cut">Cut <b id="height"></b> Hz</label><input id="cut" type="range" min="0" max="160" value="44" step=".1"><button class="action" id="step">Next merge</button></div></section>
+<section class="lesson"><p class="kicker">Reading the tree</p><h2>One merge at a time.</h2><p>Start at the leaves. Each letter is a tone, and its pitch in hertz appears below it. Climb until two branches meet. The height of that join gives the distance between the groups when they merged. Every join beneath the dashed cut is in effect, including a join exactly on the line.</p><div class="strip" id="history" aria-label="Merge sequence"></div><h3>Which pair merges third?</h3><p>The first two merges form AB and CD. Now compare AB with CD, and CD with E. A linkage rule turns all the pitch gaps between two groups into one number. Switch rules above to compare the result.</p><div class="panel"><b id="rule"></b><div class="formula" id="math"></div><p id="why" class="small"></p></div></section>
+<section id="scores" class="lesson"><p class="kicker">Scoring room</p><h2>Does the grouping hold up?</h2><p>Imagine the reference labels came from three recording sessions: A and B from session I, C and D from II, E and F from III. Compare those labels with the groups you assign. Click a tone to cycle its group from 1 through 6.</p><div class="buttons"><button id="copy">Use current tree cut</button><button id="perfect">Match sessions</button><button id="singletons">One group per tone</button></div><div class="tiles" id="tiles"></div><div class="metrics"><article><h3>Purity</h3><strong id="pur"></strong><p id="purText"></p></article><article><h3>Rand index</h3><strong id="rand"></strong><p id="randText"></p></article><article><h3>Mutual information</h3><strong id="mi"></strong><p id="miText"></p></article></div><p class="readout" id="note" aria-live="polite"></p></section></main><footer>Signal Study · A companion to Murphy, <em>Probabilistic Machine Learning: An Introduction</em>, §§21.1–21.2.</footer>
+<script>
+'use strict';
+const tones=[100,110,140,160,193,260], letters='ABCDEF', sessions=['I','I','II','II','III','III'], colors=['#ffbad9','#adccff','#ffc587','#b8e7bd','#d4b7ff','#fde3ad'];
+const $=id=>document.getElementById(id);
+let linkage='Average', steps=[], partition=[], assignments=[];
+const names=ids=>ids.map(i=>letters[i]).join('');
+function distance(a,b,rule){
+ const gaps=a.flatMap(i=>b.map(j=>Math.abs(tones[i]-tones[j])));
+ if(rule==='Single')return Math.min(...gaps);
+ if(rule==='Complete')return Math.max(...gaps);
+ return gaps.reduce((x,y)=>x+y,0)/gaps.length;
+}
+function build(rule){
+ let active=tones.map((_,i)=>({ids:[i],h:0,x:i}));const log=[];
+ while(active.length>1){
+  let best=Infinity,p,q;
+  for(let i=0;i<active.length;i++)for(let j=i+1;j<active.length;j++){
+   const d=distance(active[i].ids,active[j].ids,rule);if(d<best){best=d;p=i;q=j;}
+  }
+  const left=active[p],right=active[q],node={left,right,h:best,x:(left.x+right.x)/2,ids:[...left.ids,...right.ids]};
+  active=active.filter(n=>n!==left&&n!==right).concat(node).sort((a,b)=>a.x-b.x);log.push(node);
+ }
+ return log;
+}
+const fmt=n=>Number(n.toFixed(2));
+function draw(){
+ const cut=Number($('cut').value);partition=[];
+ function visit(n){if(n.h<=cut||!n.left)partition.push(n.ids);else{visit(n.left);visit(n.right);}}
+ visit(steps.at(-1));const color=i=>colors[partition.findIndex(g=>g.includes(i))];
+ const x=i=>60+i*106,y=h=>226-h*1.23;
+ let svg='<g font-family="monospace" font-size="13" fill="#e3d5df">';
+ for(let h=0;h<=160;h+=40)svg+='<path d="M42 '+y(h)+' H604" stroke="#514354" stroke-dasharray="2 5"/><text x="34" y="'+(y(h)+4)+'" text-anchor="end">'+h+'</text>';
+ for(const n of steps){
+  for(const child of [n.left,n.right]){
+   const col=color(child.ids[0]),top=Math.min(cut,n.h);
+   svg+='<path d="M'+x(child.x)+' '+y(child.h)+' V'+y(n.h)+' H'+x(n.x)+'" stroke="'+(n.h<=cut?col:'#b4a2b9')+'" stroke-width="2.6" fill="none"/>';
+   if(child.h<top)svg+='<path d="M'+x(child.x)+' '+y(child.h)+' V'+y(top)+'" stroke="'+col+'" stroke-width="3" fill="none"/>';
+  }
+ }
+ svg+='<path d="M42 '+y(cut)+' H604" stroke="#fff4fa" stroke-dasharray="7 5"/>';
+ tones.forEach((v,i)=>svg+='<circle cx="'+x(i)+'" cy="226" r="5" fill="'+color(i)+'"/><text x="'+x(i)+'" y="250" text-anchor="middle" fill="'+color(i)+'" font-size="17">'+letters[i]+'</text><text x="'+x(i)+'" y="269" text-anchor="middle">'+v+'</text>');
+ $('chart').innerHTML=svg+'</g>';$('count').textContent=partition.length+(partition.length===1?' group':' groups');$('groups').textContent=partition.map(g=>names(g)).join('  /  ');$('height').textContent=fmt(cut);
+ const next=steps.find(s=>s.h>cut);$('next').textContent=next?'Next: '+names(next.left.ids)+' joins '+names(next.right.ids)+' at '+fmt(next.h)+' Hz.':'All six tones share one branch.';$('step').textContent=next?'Next merge':'Start over';
+ $('cut').setAttribute('aria-valuetext',fmt(cut)+' hertz, '+partition.length+' groups');
+}
+const rules={Single:['Closest pair','min(30, 40, 50, 60) = 30 Hz','The closest CD–E gap is 33 Hz, so AB joins CD first. A single close pair can link two extended groups.'],Complete:['Farthest pair','max(30, 40, 50, 60) = 60 Hz','The farthest CD–E gap is 53 Hz, so CD joins E first. The widest cross-group gap limits each merge.'],Average:['Average of every cross-group gap','(30 + 40 + 50 + 60) / 4 = 45 Hz','CD and E average (53 + 33) / 2 = 43 Hz, so CD joins E first. Each cross-group pair gets one vote.']};
+function select(rule){
+ linkage=rule;steps=build(rule);for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.textContent===rule);
+ const [title,math,why]=rules[rule];$('rule').textContent=rule+' linkage · '+title;$('math').textContent='AB to CD: '+math;$('why').textContent=why;
+ $('history').innerHTML=steps.map(s=>'<span>'+names(s.left.ids)+' + '+names(s.right.ids)+' · '+fmt(s.h)+' Hz</span>').join('');draw();
+}
+for(const r of Object.keys(rules)){const b=document.createElement('button');b.textContent=r;b.onclick=()=>select(r);$('tabs').append(b);}
+$('cut').oninput=draw;$('step').onclick=()=>{const n=steps.find(s=>s.h>Number($('cut').value));$('cut').value=n?Math.ceil(n.h*10)/10:0;draw();};
+function score(){
+ const table=new Map();assignments.forEach((g,i)=>{if(!table.has(g))table.set(g,[0,0,0]);table.get(g)[Math.floor(i/2)]++;});
+ let majority=0,info=0,together=0,apart=0;
+ for(const row of table.values()){const size=row.reduce((a,b)=>a+b);majority+=Math.max(...row);for(const n of row)if(n)info+=n/6*Math.log2(3*n/size);}
+ for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){const same=assignments[i]===assignments[j],ref=sessions[i]===sessions[j];if(same&&ref)together++;if(!same&&!ref)apart++;}
+ $('pur').textContent=(majority/6).toFixed(2);$('purText').textContent=majority+' of 6 tones belong to a most frequent session in their assigned group.';
+ $('rand').textContent=((together+apart)/15).toFixed(2);$('randText').textContent=together+' pairs agree on being together and '+apart+' agree on being apart, out of 15 pairs.';
+ $('mi').textContent=info.toFixed(2)+' bits';$('miText').textContent='Knowing the group removes '+info.toFixed(2)+' of the '+Math.log2(3).toFixed(2)+' bits of uncertainty about the session.';
+ $('note').textContent=table.size===6?'Every singleton is pure. Its group also identifies its session exactly, yet all three same-session pairs have been split. The Rand index exposes those splits.':together+apart===15?'All 15 pair decisions agree with the session labels. Renumbering whole groups would preserve every score.':'Try one group per tone. Predict which scores will reach their maximum before you click.';
+ [...$('tiles').children].forEach((b,i)=>{b.style.setProperty('--tile',colors[assignments[i]]);b.innerHTML='<b>'+letters[i]+'</b><small>Session '+sessions[i]+'</small><span>Group '+(assignments[i]+1)+'</span>';b.setAttribute('aria-label','Tone '+letters[i]+', session '+sessions[i]+', group '+(assignments[i]+1)+'. Change group');});
+}
+tones.forEach((_,i)=>{const b=document.createElement('button');b.onclick=()=>{assignments[i]=(assignments[i]+1)%6;score();};$('tiles').append(b);});
+function useCut(){assignments=tones.map((_,i)=>partition.findIndex(g=>g.includes(i)));score();}
+$('copy').onclick=useCut;$('perfect').onclick=()=>{assignments=[0,0,1,1,2,2];score();};$('singletons').onclick=()=>{assignments=[0,1,2,3,4,5];score();};
+select(linkage);useCut();
+</script></body></html>
